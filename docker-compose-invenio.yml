@@ -1,0 +1,69 @@
+version: "3.9"
+
+services:
+
+  traefik:
+    image: traefik:v3.0
+    command:
+      - --api.insecure=true
+      - --providers.docker=true
+      - --entrypoints.web.address=:80
+    ports:
+      - "80:80"
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: invenio
+      POSTGRES_USER: invenio
+      POSTGRES_PASSWORD: invenio
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+
+  opensearch:
+    image: opensearchproject/opensearch:2
+    environment:
+      discovery.type: single-node
+      plugins.security.disabled: "true"
+      OPENSEARCH_INITIAL_ADMIN_PASSWORD: adminadmin
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+
+  invenio:
+    build: ./invenio
+    ports:
+      - 82:5000
+    depends_on:
+      - postgres
+      - redis
+      - opensearch
+    environment:
+      SQLALCHEMY_DATABASE_URI: postgresql+psycopg2://invenio:invenio@postgres/invenio
+      CACHE_REDIS_URL: redis://redis:6379/0
+      OPENSEARCH_HOSTS: '[{"host":"opensearch","port":9200}]'
+      SECRET_KEY: secret
+      SECURITY_PASSWORD_SALT: salt
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.invenio.rule=Host(`api.localhost`)
+      - traefik.http.services.invenio.loadbalancer.server.port=5000
+
+  laravel:
+    build: ./laravel
+    depends_on:
+      - invenio
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.laravel.rule=Host(`app.localhost`)
+      - traefik.http.services.laravel.loadbalancer.server.port=80
+
+volumes:
+  postgres_data:

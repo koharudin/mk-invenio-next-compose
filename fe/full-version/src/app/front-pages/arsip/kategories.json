@@ -1,0 +1,151 @@
+[
+    {
+      "id": 1,
+      "name": "LEMBAGA",
+      "children": [
+        {
+          "id": 2,
+          "parent_id": 1,
+          "name": "Bodleian Library"
+        },
+        {
+          "id": 3,
+          "parent_id": 1,
+          "name": "EFEO Jakarta"
+        },
+        {
+          "id": 4,
+          "parent_id": 1,
+          "name": "Museum Sribaduga"
+        },
+        {
+          "id": 5,
+          "parent_id": 1,
+          "name": "Perangan"
+        },
+        {
+          "id": 6,
+          "parent_id": 1,
+          "name": "Perpustakaan Nasional"
+        },
+        {
+          "id": 7,
+          "parent_id": 1,
+          "name": "Perpustakaan Universitas"
+        },
+        {
+          "id": 8,
+          "parent_id": 1,
+          "name": "Pusat Penelitian Kebudayaan"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "ALAS TULIS",
+      "children": [
+        {
+          "id": 10,
+          "parent_id": 9,
+          "name": "Daluang"
+        },
+        {
+          "id": 11,
+          "parent_id": 9,
+          "name": "gebang"
+        },
+        {
+          "id": 12,
+          "parent_id": 9,
+          "name": "Kertas"
+        },
+        {
+          "id": 13,
+          "parent_id": 9,
+          "name": "Kertas Eropa"
+        },
+        {
+          "id": 14,
+          "parent_id": 9,
+          "name": "Kertas folio bergaris"
+        },
+        {
+          "id": 15,
+          "parent_id": 9,
+          "name": "Lontar"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "AKSARA",
+      "children": [
+        {
+          "id": 17,
+          "parent_id": 16,
+          "name": "Arab"
+        },
+        {
+          "id": 18,
+          "parent_id": 16,
+          "name": "Cacarakan"
+        },
+        {
+          "id": 19,
+          "parent_id": 16,
+          "name": "Kawi"
+        },
+        {
+          "id": 20,
+          "parent_id": 16,
+          "name": "Latin"
+        },
+        {
+          "id": 21,
+          "parent_id": 16,
+          "name": "Pegon"
+        },
+        {
+          "id": 22,
+          "parent_id": 16,
+          "name": "Sunda Kuna"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "BAHASA",
+      "children": [
+        {
+          "id": 24,
+          "parent_id": 23,
+          "name": "Arab"
+        },
+        {
+          "id": 25,
+          "parent_id": 23,
+          "name": "Jawa"
+        },
+        {
+          "id": 26,
+          "parent_id": 23,
+          "name": "Jawa Cirebon"
+        },
+        {
+          "id": 27,
+          "parent_id": 23,
+          "name": "Jawa Kuno"
+        },
+        {
+          "id": 28,
+          "parent_id": 23,
+          "name": "Sunda"
+        },
+        {
+          "id": 29,
+          "parent_id": 23,
+          "name": "Sunda Kuna"
+        }
+      ]
+    }
+  ]
